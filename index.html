@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>チャットを開く</title>
+<style>body{font-family:sans-serif;display:flex;min-height:100vh;margin:0;align-items:center;justify-content:center}a{display:block;padding:20px 32px;font-size:20px;border:1px solid #888;border-radius:12px;color:inherit;text-decoration:none}</style>
+</head><body>
+<a id="open" href="#">チャットを開く</a>
+<script>
+(function(){
+  var m = location.search.match(/[?&]thread=([0-9a-fA-F-]{36})/) || location.hash.match(/([0-9a-fA-F-]{36})/);
+  var uuid = m && m[1];
+  if (!uuid || !/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(uuid)) {
+    document.body.textContent = 'リンクが正しくありません';
+    return;
+  }
+  var target = 'hatch://thread/' + uuid;
+  document.getElementById('open').href = target;
+  location.href = target;
+})();
+</script>
+</body></html>
